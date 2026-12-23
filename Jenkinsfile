@@ -34,7 +34,7 @@ pipeline {
 
         stage('Docker Push') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'dockerhub',
+                withCredentials([usernamePassword(credentialsId: '3b4fedd8-09d2-443c-a3b6-ee5390079a27',
                         usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                     sh '''
                         echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
@@ -47,7 +47,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+                withCredentials([file(credentialsId: 'c7586400-aa47-4e0a-9345-ad24666ae71c', variable: 'KUBECONFIG')]) {
                     sh '''
                         sed "s/BUILD_TAG/$BUILD_NUMBER/g" k8s/deploy.yaml | kubectl apply -f -
                         kubectl -n institute rollout status deployment/backend --timeout=120s
