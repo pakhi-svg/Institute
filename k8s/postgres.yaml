@@ -1,0 +1,25 @@
+# Practice database only: the sample backend does not connect to it yet.
+# Create the password first (see STEPS.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres, namespace: institute}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{containerPort: 5432}]
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: postgres-secret, key: password}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: institute}
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432}]
